@@ -12,7 +12,7 @@ Treat validated organizational knowledge as infrastructure — structured in pla
 
 You invest in foundations and techniques once. Context is gathered in the moment. After that, outputs are free.
 
-**New to KaC?** Read [the paper](paper.md) for the full rationale — why templates broke, why AI made it worse, and what this replaces.
+**New to KaC?** Read [the paper](paper.md) for the full rationale — why templates broke, why AI made it worse, and what this replaces. Then follow [the guide](guide.md) to create your first foundation, technique, and output.
 
 ## Quick start
 
@@ -82,6 +82,7 @@ The `system-instructions.md` file contains the complete specification an AI need
 knowledge-as-code/
 ├── README.md                          # This file
 ├── paper.md                           # The rationale — why KaC exists
+├── guide.md                           # How-to guide for foundations, techniques, and outputs
 ├── system-instructions.md             # File specification for AI systems
 ├── skill.md                           # AI skill definition with workflow triggers
 ├── workflows/
