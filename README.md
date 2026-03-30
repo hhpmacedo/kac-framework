@@ -1,33 +1,18 @@
 # Knowledge-as-Code (KaC)
 
-A methodology for treating validated organizational knowledge as infrastructure — structured in plaintext, version-controlled, and composed on demand by AI into bespoke outputs.
+Treat validated organizational knowledge as infrastructure — structured in plaintext, version-controlled, and composed on demand by AI into bespoke outputs.
 
 **Formula: Foundations + Techniques + Context → Output**
 
-## The problem
+| Type | What it is | Where it lives |
+|---|---|---|
+| **Foundations** | Declarative claims about reality. What is true about your business. | `knowledge/foundations/` |
+| **Techniques** | Imperative reasoning instructions. How to approach a type of situation. | `knowledge/techniques/` |
+| **Context** | The specific situation at hand. This person, this moment. | Provided at generation time. Never stored. |
 
-Organizations generate outputs constantly — sales decks, emails, proposals, job descriptions, reports. Most of these outputs are built from scratch every time, or copied from stale templates. The knowledge that should ground them — who your customers are, what your product does, how your best people approach situations — lives in scattered docs, tribal memory, and individual expertise.
+You invest in foundations and techniques once. Context is gathered in the moment. After that, outputs are free.
 
-AI makes this worse before it makes it better. Without structured knowledge, AI generates plausible-sounding outputs grounded in generic training data rather than your organization's validated reality. The result is content that sounds right but isn't yours.
-
-## The solution
-
-Knowledge-as-Code separates organizational knowledge into three types:
-
-| Type | What it is | Example | Where it lives |
-|---|---|---|---|
-| **Foundations** | Declarative claims about reality. What is true. | "Our ICP is €200M–€5B revenue enterprises with SAP/Oracle ERP and failed BI implementations." | `knowledge/foundations/` |
-| **Techniques** | Imperative reasoning instructions. How to approach a type of situation. | "When writing buyer-facing content: open with an undeniable shift, establish the gap, paint the promised land, then introduce capabilities as enablers." | `knowledge/techniques/` |
-| **Context** | The specific situation at hand. This instance, this person, this moment. | "The prospect is a petrochemical company that just acquired a competitor 3x their size." | Provided at generation time. Never stored. |
-
-When you need an output, you compose: load the relevant foundations, apply the right technique, feed in the context. The AI follows the technique's reasoning approach, grounds every claim in foundation data, and produces an output that is specific to the moment but consistent with organizational truth.
-
-## Why it works
-
-- **Outputs improve when knowledge improves.** Update a foundation file and every future output that references it gets better. No template hunting, no "which version is current."
-- **Knowledge compounds.** Each customer engagement, competitive insight, or product release enriches the knowledge base. The system gets more valuable over time.
-- **AI stays grounded.** The technique tells AI how to think. The foundations tell it what's true. Context tells it what's specific. There's no room for hallucination or generic filler.
-- **Expertise scales.** Your best salesperson's approach to competitive deals, encoded as a technique, is now available to every rep and every AI-generated output — without becoming a rigid template.
+**New to KaC?** Read [the paper](paper.md) for the full rationale — why templates broke, why AI made it worse, and what this replaces.
 
 ## Quick start
 
@@ -70,7 +55,7 @@ The AI follows the technique, pulls from foundations, and produces a grounded, p
 
 2. **Never leak between types.** Foundations = what is true. Techniques = how to approach. Context = this instance. If you're putting "when writing an email, lead with..." in a foundation file, stop — that's a technique.
 
-3. **Never fill gaps with assumptions.** If a foundation is missing information, flag it. If context is incomplete, ask for it. The entire point is that outputs are grounded in validated knowledge, not AI assumptions.
+3. **Never fill gaps with assumptions.** If a foundation is missing information, flag it. If context is incomplete, ask for it. Outputs are grounded in validated knowledge, not AI assumptions.
 
 4. **Separation test.** When unsure where something belongs:
    - "Would this be true regardless of what output I'm producing?" → Foundation
@@ -81,11 +66,22 @@ The AI follows the technique, pulls from foundations, and produces a grounded, p
 
 6. **Be honest.** Foundations must reflect reality, not aspirations. If a competitor is stronger in an area, say so. Honest foundations produce credible outputs.
 
+## Using with AI tools
+
+KaC works with any AI system that can follow instructions and reference files:
+
+- **Claude Code / Claude:** Use `skill.md` as a custom skill. Invoke workflows with natural language.
+- **ChatGPT / Other LLMs:** Attach `system-instructions.md` as system context, then provide foundation and technique files with your prompt.
+- **Custom applications:** Parse foundation and technique files programmatically, inject them as context alongside the system instructions.
+
+The `system-instructions.md` file contains the complete specification an AI needs to work within the KaC system — how to read foundations, follow techniques, handle missing information, and generate grounded outputs.
+
 ## Repository structure
 
 ```
 knowledge-as-code/
 ├── README.md                          # This file
+├── paper.md                           # The rationale — why KaC exists
 ├── system-instructions.md             # File specification for AI systems
 ├── skill.md                           # AI skill definition with workflow triggers
 ├── workflows/
@@ -116,16 +112,6 @@ knowledge-as-code/
 ## Examples
 
 The `examples/` directory contains foundation and technique files for a fictional company called **Meridian Analytics** — an enterprise data platform. These demonstrate the structure, separation, and level of detail expected in KaC files. They are not templates — the content is fictional but the structure is real.
-
-## Using with AI tools
-
-KaC works with any AI system that can follow instructions and reference files:
-
-- **Claude Code / Claude:** Use the `skill.md` as a custom skill. Invoke workflows with natural language.
-- **ChatGPT / Other LLMs:** Attach `system-instructions.md` as system context, then provide foundation and technique files with your prompt.
-- **Custom applications:** Parse foundation and technique files programmatically, inject them as context alongside the system instructions.
-
-The `system-instructions.md` file contains the complete specification an AI needs to work within the KaC system — how to read foundations, follow techniques, handle missing information, and generate grounded outputs.
 
 ## Contributing
 
